@@ -70,6 +70,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     toggleSwitch?.addEventListener('change', switchTheme, false);
 
+    // --- Paste Logic ---
+    const btnPaste = document.querySelector('#btn-paste');
+    btnPaste?.addEventListener('click', async () => {
+        try {
+            const text = await navigator.clipboard.readText();
+            dlInput.value = text;
+            dlInput.focus();
+        } catch (err) {
+            console.error('Clipboard access denied:', err);
+            // Fallback for older browsers or denied permissions
+            alert('Cannot access clipboard. Please paste manually.');
+        }
+    });
+
     // --- Core Download Functionality ---
 
     // Fetch Logic
@@ -105,8 +119,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const mockData = {
                 title: `${platformName} Content`,
-                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-girl-walking-on-the-beach-at-sunset-14022-preview.mp4',
-                thumbnail: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80',
+                // Using a more stable sample video for the demo
+                videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4',
+                thumbnail: 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=800&q=80',
                 platform: platformName
             };
 
