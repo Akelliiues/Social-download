@@ -125,6 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
         
         const dlBtn = document.getElementById('btn-download-final');
         dlBtn.href = data.videoUrl;
+        dlBtn.download = data.title.replace(/\s+/g, '_') + '.webm';
         dlBtn.target = "_blank";
         
         resultSection.scrollIntoView({ behavior: 'smooth' });
@@ -153,5 +154,105 @@ document.addEventListener('DOMContentLoaded', () => {
             `).join('');
             if (window.lucide) lucide.createIcons();
         }
+    }
+
+    // --- 🎥 Screen Capture Logic (Alternative for Private Videos) ---
+    const btnStartCapture = document.getElementById('btn-start-capture');
+    const btnStopCapture = document.getElementById('btn-stop-capture');
+    const recordingHud = document.getElementById('recording-hud');
+    const recordingTimer = document.getElementById('recording-timer');
+    
+    let mediaRecorder;
+    let recordedChunks = [];
+    let startTime;
+    let timerInterval;
+
+    btnStartCapture.addEventListener('click', async () => {
+        try {
+            // ขออนุญาตอัดหน้าจอ (เลือก Tab)
+            const stream = await navigator.mediaDevices.getDisplayMedia({
+                video: { cursor: "always" },
+                audio: true // พยายามดึงเสียงจาก Tab ด้วย
+            });
+
+            startRecording(stream);
+        } catch (err) {
+            console.error("Error starting capture:", err);
+            alert("❌ ไม่สามารถเริ่มการแคปได้: " + err.message);
+        }
+    });
+
+    function startRecording(stream) {
+        recordedChunks = [];
+        
+        // ตรวจสอบ MimeType ที่รองรับ
+        const types = [
+            'video/webm;codecs=vp9,opus',
+            'video/webm;codecs=vp8,opus',
+            'video/webm',
+            'video/mp4'
+        ];
+        const mimeType = types.find(type => MediaRecorder.isTypeSupported(type)) || '';
+        
+        mediaRecorder = new MediaRecorder(stream, { mimeType });
+
+        mediaRecorder.ondataavailable = (e) => {
+            if (e.data.size > 0) recordedChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+            const blob = new Blob(recordedChunks, { type: 'video/webm' });
+            const url = URL.createObjectURL(blob);
+            
+            // แสดงผลใน Result Section
+            const videoData = {
+                title: "Screen Captured Video",
+                videoUrl: url,
+                thumbnail: '', // ไม่มีการพรีวิว thumbnail
+                platform: "CAPTURED"
+            };
+            showResult(videoData);
+            
+            // จัดการหยุดการแชร์หน้าจอ
+            stream.getTracks().forEach(track => track.stop());
+            
+            // รีเซ็ต UI
+            stopTimer();
+            recordingHud.classList.add('hidden');
+            btnStartCapture.classList.remove('hidden');
+        };
+
+        mediaRecorder.start();
+        
+        // UI Updates
+        btnStartCapture.classList.add('hidden');
+        recordingHud.classList.remove('hidden');
+        startTimer();
+
+        // ดักจับถ้าผู้ใช้กด "Stop Sharing" จากแถบของ Chrome เอง
+        stream.getVideoTracks()[0].onended = () => {
+            if (mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+        };
+    }
+
+    btnStopCapture.addEventListener('click', () => {
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+            mediaRecorder.stop();
+        }
+    });
+
+    function startTimer() {
+        startTime = Date.now();
+        timerInterval = setInterval(() => {
+            const diff = Date.now() - startTime;
+            const mins = Math.floor(diff / 60000).toString().padStart(2, '0');
+            const secs = Math.floor((diff % 60000) / 1000).toString().padStart(2, '0');
+            recordingTimer.innerText = `${mins}:${secs}`;
+        }, 1000);
+    }
+
+    function stopTimer() {
+        clearInterval(timerInterval);
+        recordingTimer.innerText = "00:00";
     }
 });

@@ -61,6 +61,32 @@
             </div>
         </div>
 
+        <!-- 📸 Screen Capture Mode (For Private Videos) -->
+        <div class="neu-card capture-card" id="capture-mode-container">
+            <h3 style="margin-bottom: 15px; font-size: 1rem; color: var(--accent);">
+                <i data-lucide="camera" style="width: 18px; vertical-align: middle; margin-right: 5px;"></i>
+                Private Video Capture
+            </h3>
+            <p style="font-size: 0.8rem; opacity: 0.7; margin-bottom: 20px;">
+                Unable to download a private video? Use <b>Capture Mode</b> to record it directly from your screen.
+            </p>
+            
+            <button id="btn-start-capture" class="neu-btn" style="color: var(--accent);">
+                <i data-lucide="monitor-play" style="width: 20px; margin-right: 10px;"></i>
+                START CAPTURE
+            </button>
+
+            <!-- Recording HUD -->
+            <div id="recording-hud" class="hidden" style="margin-top: 20px; text-align: center;">
+                <div class="recording-dot"></div>
+                <span id="recording-timer" style="font-weight: 800; color: #ff4757; font-size: 1.2rem;">00:00</span>
+                <p style="font-size: 0.7rem; margin: 10px 0;">Recording... Play your video now.</p>
+                <button id="btn-stop-capture" class="neu-btn primary" style="background: #ff4757; box-shadow: 4px 4px 12px rgba(255, 71, 87, 0.4);">
+                    STOP & SAVE
+                </button>
+            </div>
+        </div>
+
         <!-- Result Section -->
         <section id="result-section" class="hidden">
             <div class="neu-card result-card">
