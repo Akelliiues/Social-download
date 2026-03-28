@@ -1,0 +1,26 @@
+{
+  "name": "SocialDL Downloader",
+  "short_name": "SocialDL",
+  "description": "Premium All-in-One Social Video Downloader for mobile.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0F172A",
+  "theme_color": "#1E1B4B",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["utilities", "productivity"],
+  "shortcuts": [
+    {
+      "name": "Quick Download",
+      "url": "/?shortcut=download",
+      "description": "Instantly paste a link and download."
+    }
+  ]
+}

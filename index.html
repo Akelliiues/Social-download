@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SocialDL - Soft UI Downloader</title>
+    <meta name="description" content="Download Facebook Reels, Twitter X videos, and Threads content. Premium Neumorphism design for mobile.">
+    
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e0e5ec">
+    <link rel="apple-touch-icon" href="icons/icon-512.png">
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Theme Switch -->
+    <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="checkbox">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider"></div>
+        </label>
+    </div>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-circle">
+                <h2>DL</h2>
+            </div>
+            <h1>Social<span>DL</span></h1>
+            <p>Paste link & Save instantly.</p>
+        </div>
+    </header>
+
+    <main>
+        <!-- Main Form -->
+        <div class="neu-card main-form">
+            <div class="neu-input-container">
+                <input type="text" id="dl-url" class="neu-input" placeholder="Paste social video link..." autocomplete="off">
+            </div>
+            
+            <button id="btn-fetch" class="neu-btn primary">
+                <div class="neu-loader"></div>
+                <span class="btn-text">Download Now</span>
+            </button>
+            
+            <div style="margin-top: 25px; display: flex; justify-content: center; gap: 20px; color: #a3b1c6;">
+                 <i data-lucide="facebook" style="width: 20px;"></i>
+                 <i data-lucide="twitter" style="width: 20px;"></i>
+                 <i data-lucide="instagram" style="width: 20px;"></i>
+            </div>
+        </div>
+
+        <!-- Result Section -->
+        <section id="result-section" class="hidden">
+            <div class="neu-card result-card">
+                <div class="video-container" id="video-preview">
+                    <!-- Video player goes here -->
+                </div>
+                <div class="video-info">
+                    <h3 id="video-title">Social Content</h3>
+                    <a href="#" id="btn-download-final" class="neu-btn" style="box-shadow: var(--shadow-out); font-weight: 700; color: var(--accent);">
+                        SAVE TO GALLERY
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Items -->
+        <section id="history-section" class="hidden">
+            <h4 style="margin-bottom: 20px; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px;">Recent Downloads</h4>
+            <div id="history-list">
+                <!-- History items appended here -->
+            </div>
+        </section>
+
+    </main>
+
+    <footer style="text-align: center; padding: 50px 0; color: #a3b1c6; font-size: 0.8rem;">
+        &copy; 2024 SocialDL Soft UI Project
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

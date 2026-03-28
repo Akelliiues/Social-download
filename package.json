@@ -1,0 +1,14 @@
+{
+  "name": "social-downloader-pwa",
+  "version": "1.0.0",
+  "description": "Premium All-in-One Social Video Downloader (PWA)",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y http-server . -p 8080",
+    "start": "npx -y http-server ."
+  },
+  "keywords": ["pwa", "social-media", "downloader"],
+  "author": "Antigravity",
+  "license": "MIT",
+  "dependencies": {}
+}
