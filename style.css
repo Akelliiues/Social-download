@@ -4,31 +4,31 @@
  */
 
 :root {
-    /* Light Mode Tokens */
-    --bg: #e0e5ec;
+    /* Light Mode Tokens - Refined Neumorphic */
+    --bg: #ebecf1;
     --text: #4a4a4a;
-    --accent: #d81b60;
-    --accent-glow: rgba(216, 27, 96, 0.3);
+    --accent: #FF9100; /* New Orange Accent */
+    --accent-glow: rgba(255, 145, 0, 0.3);
     
-    /* Neumorphic Shadows (Light) */
-    --shadow-out: 9px 9px 16px rgb(163, 177, 198, 0.6), -9px -9px 16px rgba(255, 255, 255, 0.5);
-    --shadow-in: inset 6px 6px 10px 0 rgba(0, 0, 0, 0.1), inset -6px -6px 10px 0 rgba(255, 255, 255, 0.5);
+    /* Neumorphic Shadows (Refined Soft UI) */
+    --shadow-out: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
+    --shadow-in: inset 6px 6px 10px #d1d9e6, inset -6px -6px 10px #ffffff;
     
     --radius: 20px;
     --font-main: 'Outfit', sans-serif;
-    --transition: all 0.4s ease;
+    --transition: all 0.3s ease;
 }
 
 [data-theme="dark"] {
-    /* Dark Mode Tokens */
-    --bg: #1e2125;
-    --text: #e0e0e0;
-    --accent: #e91e63;
-    --accent-glow: rgba(233, 30, 99, 0.3);
+    /* Dark Mode Tokens - Deep Neutral */
+    --bg: #2d3436;
+    --text: #f0f0f0;
+    --accent: #FF9100;
+    --accent-glow: rgba(255, 145, 0, 0.4);
     
-    /* Neumorphic Shadows (Dark) */
-    --shadow-out: 8px 8px 16px #15171a, -8px -8px 16px #272b30;
-    --shadow-in: inset 6px 6px 12px #15171a, inset -6px -6px 12px #272b30;
+    /* Neumorphic Shadows (Dark Refined) */
+    --shadow-out: 8px 8px 16px #24292b, -8px -8px 16px #363f41;
+    --shadow-in: inset 6px 6px 12px #24292b, inset -6px -6px 12px #363f41;
 }
 
 * {
@@ -193,14 +193,15 @@ main {
 }
 
 .neu-btn.primary {
-    background: var(--accent);
+    background: linear-gradient(135deg, var(--accent), #ffb74d);
     color: white;
-    box-shadow: 4px 4px 10px var(--accent-glow);
+    box-shadow: 4px 4px 12px rgba(255, 145, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .neu-btn.primary:active {
-    background: var(--accent);
-    box-shadow: inset 4px 4px 10px rgba(0,0,0,0.2);
+    background: linear-gradient(135deg, #f57c00, var(--accent));
+    box-shadow: inset 4px 4px 10px rgba(0,0,0,0.1);
 }
 
 /* Results */
@@ -208,6 +209,7 @@ main {
     width: 100%;
     border-radius: 12px;
     box-shadow: var(--shadow-in);
+    background: var(--bg);
     overflow: hidden;
     margin-bottom: 20px;
 }
